@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: nzvimbo-real-estate
+    env: node
+    plan: free
+    rootDir: real-estate-app
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false # set this to your Neon/Postgres connection string — see .env.example
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false # optional: an already-registered email to auto-promote to admin
+      - key: ECOCASH_RECEIVE_NUMBER
+        value: "0780636328"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false # optional: see server/notify.js for setup
+      - key: TELEGRAM_CHAT_ID
+        sync: false # optional: see server/notify.js for setup
+      - key: UNLOCK_PACK_SIZE
+        value: "5"
+      - key: UNLOCK_PACK_PRICE
+        value: "10"
+      - key: UNLOCK_PACK_CURRENCY
+        value: USD
